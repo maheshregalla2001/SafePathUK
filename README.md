@@ -20,13 +20,14 @@ The main user is a first-year Teesside University student, likely new to Middles
 
 ## What the app does today
 
-The project is built in five one-week sprints. Sprints 1 and 2 are complete.
+The project is built in five one-week sprints. Sprints 1, 2 and 3 are complete.
 
 | Screen | What it shows |
 |---|---|
 | Splash | Blue brand splash for 1.5 seconds, then opens Home automatically. |
-| Home | Welcome text, two buttons (Open Area detail, About this app), Info icon in the top bar for quick About access. |
+| Home | Welcome text, three buttons (Open Area detail, Saved places, About this app), Info icon in the top bar for quick About access. |
 | Area detail | Reached by tapping the primary Home button. Shows a placeholder today; live crime data from data.police.uk arrives in Sprint 4. |
+| Saved places | Locked behind the device fingerprint or PIN. Add your current GPS location with one tap, name it (Home, Halls, etc.), see the list, delete any item. All data stays in a local Room database on the phone. |
 | About | Three cards: Data source credit (data.police.uk), Open Government Licence v3.0 notice with a working outbound button, Permissions explanation. App version shown at the bottom. |
 
 ## Tech stack
@@ -37,6 +38,9 @@ The project is built in five one-week sprints. Sprints 1 and 2 are complete.
 | UI | Jetpack Compose + Material 3 |
 | Architecture | MVVM (ViewModel + StateFlow) |
 | Navigation | androidx.navigation.compose |
+| Local database | Room 2.7.0 (KSP) |
+| Security | androidx.biometric (fingerprint + device PIN) |
+| Location | Google Play Services FusedLocationProvider |
 | Build | Gradle Kotlin DSL |
 | AGP | 9.2.1 |
 | Kotlin | 2.2.10 |
@@ -52,16 +56,21 @@ SafePathUK/
 ├── app/src/main/
 │   ├── AndroidManifest.xml
 │   ├── java/uk/ac/tees/mad/sxxxxxxxx/
-│   │   ├── MainActivity.kt         single Activity, hosts Compose UI
-│   │   ├── SafePathApp.kt          Application class (reserved for singletons)
+│   │   ├── MainActivity.kt         single FragmentActivity, hosts Compose UI
+│   │   ├── SafePathApp.kt          Application class, owns the Room database
 │   │   ├── navigation/
 │   │   │   ├── NavRoutes.kt        route name constants
-│   │   │   └── SafePathNavHost.kt  NavHost with 4 routes
+│   │   │   └── SafePathNavHost.kt  NavHost with 5 routes
+│   │   ├── data/
+│   │   │   ├── Place.kt            @Entity for a saved place
+│   │   │   ├── PlaceDao.kt         Room DAO (add, list, delete)
+│   │   │   └── AppDb.kt            Room database singleton
 │   │   └── ui/
 │   │       ├── theme/              Material 3 colours and typography
 │   │       ├── splash/             SplashScreen.kt
 │   │       ├── home/               HomeScreen.kt
 │   │       ├── areadetail/         AreaDetailScreen.kt
+│   │       ├── saved/              SavedPlacesScreen + ViewModel + BiometricGate + LocationHelper
 │   │       └── about/              AboutScreen.kt
 │   └── res/                        strings, themes, colours, launcher icons
 ├── build.gradle.kts                root build file
@@ -83,8 +92,9 @@ SafePathUK/
 
 Expected behaviour on first launch:
 - Blue splash with shield icon for 1.5 seconds.
-- Home screen with welcome text and two buttons.
-- Both buttons navigate correctly. Back works everywhere.
+- Home screen with welcome text and three buttons.
+- Tapping Saved places shows the system fingerprint or PIN prompt. On an emulator with no screen lock, the screen shows a friendly message asking you to set one up.
+- All buttons navigate correctly. Back works everywhere.
 
 ## Sprint progress
 
@@ -92,7 +102,7 @@ Expected behaviour on first launch:
 |---|---|---|---|
 | 1 | 9 to 15 Nov 2026 | Done | Scaffolding, splash, navigation skeleton |
 | 2 | 16 to 22 Nov 2026 | Done | About screen with OGL v3.0, Home top bar Info icon, orientation |
-| 3 | 23 to 29 Nov 2026 | Planned | Room database, GPS, fingerprint lock, save and delete places |
+| 3 | 23 to 29 Nov 2026 | Done | Room database, GPS, fingerprint lock, save and delete places |
 | 4 | 30 Nov to 6 Dec 2026 | Planned | Retrofit, live data.police.uk crimes, postcode lookup, offline cache |
 | 5 | 7 to 13 Dec 2026 | Planned | Canvas bar chart of crime types, security audit, polish |
 
@@ -115,5 +125,5 @@ Tutor: Julien Cordry
 ## Repository
 
 - Branches: `main` (releases), `develop` (next sprint work)
-- Tags: `sprint-1`, `sprint-2`
-- Commits reference their user story IDs (US-001, US-002, US-010, etc.)
+- Tags: `sprint-1`, `sprint-2`, `sprint-3`
+- Commits reference their user story IDs (US-001, US-002, US-010, US-012, US-013, US-014, etc.)
