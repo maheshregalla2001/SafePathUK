@@ -7,17 +7,16 @@ import androidx.navigation.compose.composable
 import uk.ac.tees.mad.sxxxxxxxx.ui.about.AboutScreen
 import uk.ac.tees.mad.sxxxxxxxx.ui.areadetail.AreaDetailScreen
 import uk.ac.tees.mad.sxxxxxxxx.ui.home.HomeScreen
+import uk.ac.tees.mad.sxxxxxxxx.ui.saved.SavedPlacesScreen
 import uk.ac.tees.mad.sxxxxxxxx.ui.splash.SplashScreen
 
-// Sprint 1: NavHost with the four placeholder routes required by the Sprint 1 plan.
-// Each route navigates correctly; later sprints flesh out the screen bodies.
 @Composable
-fun SafePathNavHost(navController: NavHostController) {
-    NavHost(navController = navController, startDestination = NavRoutes.SPLASH) {
+fun SafePathNavHost(nav: NavHostController) {
+    NavHost(navController = nav, startDestination = NavRoutes.SPLASH) {
 
         composable(NavRoutes.SPLASH) {
-            SplashScreen(onNavigateHome = {
-                navController.navigate(NavRoutes.HOME) {
+            SplashScreen(onDone = {
+                nav.navigate(NavRoutes.HOME) {
                     popUpTo(NavRoutes.SPLASH) { inclusive = true }
                 }
             })
@@ -25,17 +24,22 @@ fun SafePathNavHost(navController: NavHostController) {
 
         composable(NavRoutes.HOME) {
             HomeScreen(
-                onOpenArea = { navController.navigate(NavRoutes.AREA_DETAIL) },
-                onOpenAbout = { navController.navigate(NavRoutes.ABOUT) }
+                onOpenArea = { nav.navigate(NavRoutes.AREA_DETAIL) },
+                onOpenAbout = { nav.navigate(NavRoutes.ABOUT) },
+                onOpenSaved = { nav.navigate(NavRoutes.SAVED) }
             )
         }
 
         composable(NavRoutes.AREA_DETAIL) {
-            AreaDetailScreen(onBack = { navController.popBackStack() })
+            AreaDetailScreen(onBack = { nav.popBackStack() })
         }
 
         composable(NavRoutes.ABOUT) {
-            AboutScreen(onBack = { navController.popBackStack() })
+            AboutScreen(onBack = { nav.popBackStack() })
+        }
+
+        composable(NavRoutes.SAVED) {
+            SavedPlacesScreen(onBack = { nav.popBackStack() })
         }
     }
 }

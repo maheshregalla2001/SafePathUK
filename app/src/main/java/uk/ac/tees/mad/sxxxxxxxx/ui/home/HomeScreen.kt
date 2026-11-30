@@ -27,13 +27,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import uk.ac.tees.mad.sxxxxxxxx.R
 
-// Sprint 1 placeholder Home with Sprint 2 polish: About icon added to the top bar for
-// faster access to data source and licence credits.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onOpenArea: () -> Unit,
-    onOpenAbout: () -> Unit
+    onOpenAbout: () -> Unit,
+    onOpenSaved: () -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -69,7 +68,7 @@ fun HomeScreen(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.home_sprint1_note),
+                text = stringResource(R.string.home_note),
                 style = MaterialTheme.typography.bodyMedium
             )
             Spacer(Modifier.height(32.dp))
@@ -78,6 +77,13 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth().height(56.dp)
             ) {
                 Text(stringResource(R.string.home_open_area))
+            }
+            Spacer(Modifier.height(12.dp))
+            Button(
+                onClick = onOpenSaved,
+                modifier = Modifier.fillMaxWidth().height(56.dp)
+            ) {
+                Text(stringResource(R.string.home_open_saved))
             }
             Spacer(Modifier.height(12.dp))
             OutlinedButton(

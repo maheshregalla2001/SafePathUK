@@ -1,7 +1,7 @@
 package uk.ac.tees.mad.sxxxxxxxx.ui.about
 
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -34,8 +34,6 @@ import androidx.compose.ui.unit.dp
 import uk.ac.tees.mad.sxxxxxxxx.BuildConfig
 import uk.ac.tees.mad.sxxxxxxxx.R
 
-// Sprint 2: full About content. Data source credit, OGL v3.0 licence with outbound link,
-// permissions explanation for this release, and the version number.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -69,7 +67,6 @@ fun AboutScreen(onBack: () -> Unit) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-
             SectionCard(title = stringResource(R.string.about_data_source)) {
                 Text(stringResource(R.string.about_data_source_body))
             }
@@ -79,13 +76,9 @@ fun AboutScreen(onBack: () -> Unit) {
                 Spacer(Modifier.height(8.dp))
                 val url = stringResource(R.string.about_licence_url)
                 OutlinedButton(onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                    context.startActivity(intent)
+                    context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                 }) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.OpenInNew,
-                        contentDescription = null
-                    )
+                    Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.about_licence_link))
                 }

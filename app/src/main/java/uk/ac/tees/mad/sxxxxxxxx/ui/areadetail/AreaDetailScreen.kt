@@ -20,8 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import uk.ac.tees.mad.sxxxxxxxx.R
 
-// Sprint 1 placeholder Area detail. The screen exists and is navigable; the real
-// crime data arrives in Sprint 4.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AreaDetailScreen(onBack: () -> Unit) {
@@ -31,7 +29,10 @@ fun AreaDetailScreen(onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.area_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(

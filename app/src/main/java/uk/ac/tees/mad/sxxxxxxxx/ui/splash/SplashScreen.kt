@@ -21,13 +21,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import uk.ac.tees.mad.sxxxxxxxx.R
 
-// US-001: Splash screen. Logo + name for 1.5s, then navigate to Home.
 @Composable
-fun SplashScreen(onNavigateHome: () -> Unit) {
-
+fun SplashScreen(onDone: () -> Unit) {
     LaunchedEffect(Unit) {
-        delay(1_500)
-        onNavigateHome()
+        delay(1500)
+        onDone()
     }
 
     Box(
