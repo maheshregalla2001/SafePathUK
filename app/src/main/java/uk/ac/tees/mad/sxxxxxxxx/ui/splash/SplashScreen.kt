@@ -17,9 +17,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import uk.ac.tees.mad.sxxxxxxxx.R
+import uk.ac.tees.mad.sxxxxxxxx.ui.theme.SafePathTheme
 
 @Composable
 fun SplashScreen(onDone: () -> Unit) {
@@ -55,5 +57,13 @@ fun SplashScreen(onDone: () -> Unit) {
                 color = Color.White.copy(alpha = 0.85f)
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SplashPreview() {
+    SafePathTheme {
+        SplashScreen(onDone = {})
     }
 }
