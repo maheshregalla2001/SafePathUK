@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "uk.ac.tees.mad.sxxxxxxxx"
+    namespace = "uk.ac.tees.mad.s3654526"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "uk.ac.tees.mad.sxxxxxxxx"
+        applicationId = "uk.ac.tees.mad.s3654526"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
@@ -74,4 +74,6 @@ dependencies {
 
     implementation(libs.androidx.biometric)
     implementation(libs.play.services.location)
+
+    testImplementation(libs.junit)
 }
